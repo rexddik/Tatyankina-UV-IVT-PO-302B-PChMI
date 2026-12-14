@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ЛР 4 · Прототип 2</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="show-grid">
+
+<div class="container">
+<div class="grid-overlay" aria-hidden="true">
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+</div>
+<header class="block">
+<div>
+<div class="brand">Научные исследования</div>
+<div class="muted">Данные распределённых исследовательских групп</div>
+</div>
+<div class="muted">Научный сотрудник<br>Тестовый проект</div>
+</header>
+<nav class="block" aria-label="Главное меню">
+<a href="#" data-demo="Меню «Файл»">Файл</a>
+<details>
+<summary class="active">Данные…</summary>
+<div>
+<a href="#" data-demo="Загрузка данных">Загрузка данных…</a>
+<a href="#" data-demo="Анализ данных">Анализ данных…</a>
+<a href="#" data-demo="Валидация данных">Валидация данных…</a>
+</div>
+</details>
+<a href="#" data-demo="Список отчётов · М3">Отчёты…</a>
+<a href="#" data-demo="Список графиков · М5">Визуализация…</a>
+<a href="#" data-demo="Управление пользователями доступно ведущему исследователю">Пользователи</a>
+<a href="#" data-demo="Выберите набор данных и нажмите «Открыть»">Справка</a>
+</nav>
+<div class="heading">
+<div class="label">Данные / М1</div>
+<h1>Список наборов данных</h1>
+<p class="muted">Выберите набор для просмотра, валидации или анализа.</p>
+</div>
+<section class="block full">
+<h2>Рабочая область проекта</h2>
+<p>Загрузка и проверка наборов перед научным анализом.</p>
+<div class="tools">
+<label>Поиск набора<input id="search" placeholder="Название или группа">
+</label>
+<button data-demo="Загрузка нового набора · операция 7">Загрузить данные</button>
+</div>
+</section>
+<section class="block card">
+<h2>Фильтры</h2>
+<label>Статус<select id="status">
+<option>Все статусы</option>
+<option>Валидирован</option>
+<option>Ожидает валидации</option>
+<option>Есть ошибки</option>
+</select>
+</label>
+<label>Исследовательская группа<select id="group">
+<option>Все группы</option>
+<option>Группа 1</option>
+<option>Группа 2</option>
+<option>Группа 3</option>
+</select>
+</label>
+<button id="reset" class="secondary">Сбросить фильтры</button>
+</section>
+<section class="block card">
+<h2>Сводка проекта</h2>
+<p>
+<span class="count">3</span> набора данных</p>
+<p>1 готов к анализу</p>
+<p>1 ожидает проверки</p>
+<p>1 содержит ошибки</p>
+</section>
+<section class="block card">
+<h2>Порядок работы</h2>
+<p>1. Загрузите данные.</p>
+<p>2. Проверьте корректность.</p>
+<p>3. Перейдите к анализу.</p>
+<p class="muted">Анализ доступен после успешной валидации.</p>
+</section>
+<section class="block full">
+<h2>Наборы данных</h2>
+<div class="dataset" data-name="Температурные измерения Группа 1">
+<div>
+<strong>Температурные измерения</strong>
+<div class="muted">Группа 1 · 1200 записей · 10.11.2026</div>
+<span class="badge">Валидирован</span>
+</div>
+<button class="secondary" data-demo="Текущий набор данных · М2: температурные измерения">Открыть</button>
+</div>
+<div class="dataset" data-name="Показания датчиков Группа 2">
+<div>
+<strong>Показания датчиков</strong>
+<div class="muted">Группа 2 · 840 записей · 09.11.2026</div>
+<span class="badge">Ожидает валидации</span>
+</div>
+<button class="secondary" data-demo="Текущий набор данных · М2: показания датчиков">Открыть</button>
+</div>
+<div class="dataset" data-name="Контрольная серия Группа 3">
+<div>
+<strong>Контрольная серия</strong>
+<div class="muted">Группа 3 · 360 записей · 08.11.2026</div>
+<span class="badge">Есть ошибки</span>
+</div>
+<button class="secondary" data-demo="Текущий набор данных · М2: контрольная серия">Открыть</button>
+</div>
+<p id="empty" hidden>Наборы не найдены. Измените условия поиска.</p>
+</section>
+<div id="notice" role="status">
+</div>
+<footer class="block">Прототип 2 · Демонстрационные данные · Сетка 12 колонок, контейнер до 1200 px, интервал 24 px<br>
+<button id="grid" class="secondary" aria-pressed="true">Скрыть сетку</button>
+</footer>
+</div>
+<script>const notice=document.querySelector('#notice');document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();notice.textContent=b.dataset.demo+' — демонстрация перехода в прототипе.';notice.scrollIntoView({block:'nearest'});}));function filter(){let n=0;document.querySelectorAll('.dataset').forEach(r=>{const ok=r.dataset.name.toLowerCase().includes(document.querySelector('#search').value.toLowerCase())&&(status.value==='Все статусы'||r.querySelector('.badge').textContent===status.value)&&(group.value==='Все группы'||r.dataset.name.includes(group.value));r.hidden=!ok;r.style.display=ok?'':'none';if(ok)n++});document.querySelector('#empty').hidden=n!==0}const status=document.querySelector('#status'),group=document.querySelector('#group');document.querySelector('#search').addEventListener('input',filter);status.addEventListener('change',filter);group.addEventListener('change',filter);document.querySelector('#reset').onclick=()=>{status.selectedIndex=group.selectedIndex=0;document.querySelector('#search').value='';filter()};document.querySelector('#grid').onclick=()=>{const shown=document.body.classList.toggle('show-grid');const button=document.querySelector('#grid');button.setAttribute('aria-pressed',String(shown));button.textContent=shown?'Скрыть сетку':'Показать сетку';};</script>
+</body>
+</html>

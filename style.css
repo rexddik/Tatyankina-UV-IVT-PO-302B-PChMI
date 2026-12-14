@@ -1,0 +1,450 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #172a3a;
+  background: #f3f5f7;
+  font: 16px Arial, sans-serif;
+  line-height: 1.5;
+}
+
+/* Основная сетка */
+
+.container {
+  position: relative;
+  width: calc(100% - 32px);
+  max-width: 1200px;
+  margin: 24px auto;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.container > * {
+  min-width: 0;
+}
+
+/* Оформление блоков */
+
+.block {
+  min-width: 0;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #bbc5cd;
+  border-radius: 6px;
+}
+
+header,
+nav,
+footer,
+.heading,
+.full {
+  grid-column: span 12;
+}
+
+.main {
+  grid-column: span 8;
+}
+
+.side {
+  grid-column: span 4;
+}
+
+.card {
+  grid-column: span 4;
+}
+
+.large {
+  grid-column: span 6;
+}
+
+.small {
+  grid-column: span 3;
+}
+
+/* Шапка */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+header > div {
+  min-width: 0;
+}
+
+.brand {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.muted {
+  color: #526270;
+  font-size: 14px;
+}
+
+.label {
+  margin-bottom: 8px;
+  color: #526270;
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+/* Текст */
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+}
+
+p {
+  margin: 8px 0;
+}
+
+/* Главное меню */
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px !important;
+}
+
+nav a,
+summary {
+  padding: 8px 12px;
+  color: #172a3a;
+  cursor: pointer;
+}
+
+nav a {
+  text-decoration: none;
+}
+
+nav a.active {
+  background: #e3eaf0;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+details {
+  position: relative;
+}
+
+details > div {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  z-index: 6;
+  width: 210px;
+  max-width: calc(100vw - 48px);
+  background: #fff;
+  border: 1px solid #bbc5cd;
+}
+
+details a {
+  display: block;
+}
+
+/* Кнопки и поля */
+
+button {
+  height: 48px;
+  padding: 10px 14px;
+  color: #fff;
+  background: #264b68;
+  border: 1px solid #264b68;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+
+button.secondary {
+  color: #264b68;
+  background: #fff;
+}
+
+input,
+select {
+  width: 100%;
+  max-width: 100%;
+  height: 48px;
+  padding: 10px;
+  border: 1px solid #8f9eab;
+  border-radius: 4px;
+  font: inherit;
+}
+
+label {
+  display: block;
+  margin: 12px 0;
+}
+
+/* Поиск и загрузка */
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.tools label {
+  flex: 1;
+  min-width: 150px;
+  margin: 0;
+}
+
+/* Записи наборов данных */
+
+.dataset {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid #d6dde3;
+}
+
+.dataset strong {
+  display: block;
+}
+
+.dataset button {
+  align-self: center;
+}
+
+.badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  background: #edf1f4;
+  border: 1px solid #c4cdd5;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.count {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* Подвал и сообщения */
+
+footer {
+  color: #526270;
+  font-size: 14px;
+}
+
+#notice {
+  grid-column: span 12;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #8f9eab;
+}
+
+#notice:empty {
+  display: none;
+}
+
+.grid-note {
+  color: #526270;
+  font-size: 13px;
+}
+
+/* Видимые направляющие сетки */
+
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  left: 0;
+  z-index: 5;
+  display: none;
+  width: 100%;
+  max-width: none;
+  transform: none;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 0;
+  pointer-events: none;
+
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(62, 118, 169, 0.2) 0,
+    rgba(62, 118, 169, 0.2) 1px,
+    transparent 1px,
+    transparent 24px
+  );
+}
+
+.grid-overlay i {
+  background: rgba(62, 118, 169, 0.08);
+  border-left: 1px solid rgba(62, 118, 169, 0.25);
+  border-right: 1px solid rgba(62, 118, 169, 0.25);
+}
+
+body.show-grid .grid-overlay {
+  display: grid;
+}
+
+:focus-visible {
+  outline: 3px solid #2d6a91;
+  outline-offset: 3px;
+}
+
+/* Размеры блоков для компьютера и планшета */
+
+@media (min-width: 768px) {
+  .container > header {
+    min-height: 96px;
+  }
+
+  .container > nav {
+    min-height: 72px;
+  }
+
+  .container > .heading {
+    min-height: 120px;
+  }
+
+  /* Прототип 1 */
+
+  .container > .main,
+  .container > .side {
+    min-height: 240px;
+  }
+
+  .container > section.main:first-of-type,
+  .container > aside.side {
+    min-height: 528px;
+  }
+
+  /* Прототип 2 — изменены только размеры блоков */
+
+  .container:has(> .full) > .full {
+    min-height: 216px;
+  }
+
+  .container:has(> .full) > .full:has(.dataset) {
+    min-height: 456px;
+  }
+
+  .container:has(> .full) > .card {
+    min-height: 360px;
+  }
+
+  /* Прототип 3 */
+
+  .container > .large,
+  .container > .small {
+    min-height: 528px;
+  }
+
+  .container:has(> .large) > .card {
+    min-height: 240px;
+  }
+
+  .container > footer {
+    min-height: 144px;
+  }
+}
+
+/* Планшет */
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .main {
+    grid-column: span 8;
+  }
+
+  .side {
+    grid-column: span 4;
+  }
+
+  .card,
+  .large,
+  .small {
+    grid-column: span 6;
+  }
+
+  header {
+    align-items: flex-start;
+  }
+
+  .brand {
+    font-size: 19px;
+  }
+}
+
+/* Смартфон */
+
+@media (max-width: 767px) {
+  .container {
+    margin: 16px auto;
+    column-gap: 16px;
+    row-gap: 24px;
+  }
+
+  .main,
+  .side,
+  .card,
+  .large,
+  .small {
+    grid-column: span 12;
+  }
+
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .block {
+    padding: 16px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .tools {
+    align-items: stretch;
+  }
+
+  .tools button {
+    width: 100%;
+  }
+
+  .dataset {
+    grid-template-columns: 1fr;
+  }
+
+  .dataset button {
+    justify-self: start;
+  }
+
+  nav {
+    gap: 0;
+  }
+
+  nav a,
+  summary {
+    padding: 8px;
+  }
+
+  .grid-overlay {
+    column-gap: 16px;
+    row-gap: 0;
+  }
+}
